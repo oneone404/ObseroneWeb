@@ -1,0 +1,59 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// Hệ thống Operator (Người vận hành)
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      UserRole @default(OPERATOR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum UserRole {
+  OPERATOR
+  SYS_ADMIN
+  KERNEL_DEV
+}
+
+// Hệ thống Security Logs (Bản ghi an ninh thời gian thực)
+model SecurityLog {
+  id        String   @id @default(cuid())
+  timestamp DateTime @default(now())
+  level     LogLevel @default(INFO)
+  source    String   // KERNEL, NETWORK, AI_CORE
+  message   String
+  metadata  Json?    // Thông tin chi tiết về đe dọa (ví dụ: PID, Memory Address)
+}
+
+enum LogLevel {
+  INFO
+  WARN
+  CRITICAL
+  TRESPASS
+}
+
+// Quản lý đội ngũ Architects (Dữ liệu động thay vì hard-code)
+model TeamMember {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  image     String
+  span      String?  // Ví dụ: md:col-span-2
+  pos       String?  // Object position
+  order     Int      @default(0)
+}

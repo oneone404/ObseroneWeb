@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Authentication | ObserOne Security</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="antialiased overflow-hidden">
+    <div id="spotlight"></div>
+
+    <div class="auth-container">
+        <div class="w-full max-w-md">
+            <!-- Top Branding -->
+            <div class="text-center mb-8">
+                <a href="index.html" class="inline-flex items-center gap-3 hover:opacity-80 transition-opacity">
+                    <svg class="w-8 h-8 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="3">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    <span class="text-2xl font-black tracking-tighter">ObserO<span
+                            class="gradient-text">ne</span></span>
+                </a>
+            </div>
+
+            <!-- Auth Card -->
+            <div class="auth-card glass">
+                <!-- macOS Control Dots -->
+                <div class="flex gap-2 absolute top-6 left-8">
+                    <div class="w-3 h-3 rounded-full bg-[#ff5f56] border-[0.5px] border-black/10"></div>
+                    <div class="w-3 h-3 rounded-full bg-[#ffbd2e] border-[0.5px] border-black/10"></div>
+                    <div class="w-3 h-3 rounded-full bg-[#27c93f] border-[0.5px] border-black/10"></div>
+                </div>
+
+                <div class="text-center mb-10">
+                    <h1 id="authTitle" class="text-3xl font-black mb-2">Welcome Back</h1>
+                    <p id="authSubtitle"
+                        class="text-[var(--text-soft)] text-xs font-semibold uppercase tracking-widest opacity-60">
+                        Access the ObserOne Control Center
+                    </p>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm" class="space-y-5">
+                    <div>
+                        <label class="input-label">Operator Credential</label>
+                        <input type="email" placeholder="operator@obserone.io" class="input-field" required>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="input-label mb-0">Security Key</label>
+                            <a href="#"
+                                class="text-[8px] uppercase font-black tracking-widest text-[var(--primary)] hover:opacity-70 transition-opacity">Reset
+                                Access</a>
+                        </div>
+                        <input type="password" placeholder="••••••••" class="input-field" required>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="btn-primary">Initialize Access</button>
+                    </div>
+
+                    <div class="text-center pt-8">
+                        <p class="text-[10px] text-[var(--text-soft)] uppercase font-black tracking-widest">
+                            New Node Detected?
+                            <a href="#" id="toggleToReg"
+                                class="text-[var(--text)] hover:text-[var(--primary)] transition-colors underline ml-1">Register
+                                Operator</a>
+                        </p>
+                    </div>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="registerForm" class="space-y-5 hidden">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="input-label">First Name</label>
+                            <input type="text" placeholder="John" class="input-field" required>
+                        </div>
+                        <div>
+                            <label class="input-label">Last Name</label>
+                            <input type="text" placeholder="Doe" class="input-field" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="input-label">Deployment Email</label>
+                        <input type="email" placeholder="new.operator@obserone.io" class="input-field" required>
+                    </div>
+
+                    <div>
+                        <label class="input-label">Primary Security Key</label>
+                        <input type="password" placeholder="••••••••" class="input-field" required>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="btn-primary">Create Profile</button>
+                    </div>
+
+                    <div class="text-center pt-8">
+                        <p class="text-[10px] text-[var(--text-soft)] uppercase font-black tracking-widest">
+                            Authorized Node?
+                            <a href="#" id="toggleToLogin"
+                                class="text-[var(--text)] hover:text-[var(--primary)] transition-colors underline ml-1">Return
+                                to Login</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Navigation Back -->
+            <div class="mt-8 text-center">
+                <a href="index.html"
+                    class="inline-flex items-center gap-2 text-[var(--text-soft)] text-[10px] uppercase font-black tracking-[0.3em] hover:text-[var(--primary)] transition-colors group">
+                    <svg class="w-3 h-3 transform group-hover:-translate-x-1 transition-transform" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    Return to Kernel
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+
+</html>

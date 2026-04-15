@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ObserOne | AI-Powered EDR Security Ecosystem</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="antialiased">
+    <div id="spotlight"></div>
+
+    <!-- NPC DIALOGUE SYSTEM -->
+    <div id="npcOverlay"></div>
+    <div id="npcDialogue">
+        <div class="terminal-box">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <div class="dot dot-red"></div>
+                    <div class="dot dot-yellow"></div>
+                    <div class="dot dot-green"></div>
+                </div>
+                <div class="terminal-title">
+                    <svg class="w-3.5 h-3.5 text-[var(--primary)] opacity-80" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    Obser Terminal — Kernel v1.2
+                </div>
+            </div>
+
+            <div class="terminal-body" id="terminalLog">
+                <!-- Logs will be injected here -->
+            </div>
+
+            <div class="terminal-input-area">
+                <span class="terminal-prompt">obser@kernel:~$</span>
+                <input type="text" id="terminalInput" placeholder="Enter command..." spellcheck="false"
+                    autocomplete="off">
+            </div>
+
+
+            <div class="terminal-footer">
+                <div class="text-[8px] font-mono text-[#475569] uppercase tracking-[0.4em]">
+                    Neural Node: Obser-1.2.0 | Status: Decrypting...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-4 md:top-8 inset-x-0 z-50 px-4 md:px-6">
+        <div
+            class="max-w-7xl mx-auto glass rounded-3xl md:rounded-[2.5rem] px-5 py-3 md:px-10 md:py-5 flex justify-between items-center transition-all duration-300">
+            <!-- Logo -->
+            <div class="text-xl md:text-2xl font-black tracking-tighter flex items-center gap-2 md:gap-3 shrink-0">
+                <span
+                    class="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-gradient-to-br from-[var(--primary)] to-[var(--accent)]"></span>
+                Obser<span class="gradient-text">One</span>
+            </div>
+
+            <!-- Desktop Nav -->
+            <div
+                class="hidden md:flex items-center gap-10 text-xs font-black uppercase tracking-[0.2em] text-[var(--text-soft)]">
+                <a href="#vision" class="nav-btn hover:text-[var(--text)] transition-colors">Vision</a>
+                <a href="#technology" class="nav-btn hover:text-[var(--text)] transition-colors">Technology</a>
+                <a href="#ecosystem" class="nav-btn hover:text-[var(--text)] transition-colors">Ecosystem</a>
+                <a href="#team" class="nav-btn hover:text-[var(--text)] transition-colors">Team</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-2 md:gap-4">
+                <button id="themeToggle"
+                    class="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl glass flex items-center justify-center hover:scale-110 active:scale-95 transition-all">
+                    <svg id="themeIcon" class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24"></svg>
+                </button>
+
+                <a href="login.html"
+                    class="hidden sm:flex px-6 py-3 rounded-2xl glass font-black text-[10px] uppercase tracking-widest hover:bg-white/10 transition-all">Sign
+                    In</a>
+
+                <button
+                    class="hidden lg:flex bg-[var(--text)] text-[var(--bg)] px-8 py-3.5 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-[var(--primary)] transition-all">Get
+                    Started</button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-xl glass relative transition-all">
+                    <span class="hamburger-line line-1"></span>
+                    <span class="hamburger-line line-2"></span>
+                    <span class="hamburger-line line-3"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobileMenu"
+            class="fixed inset-0 z-[-1] md:hidden glass pointer-events-none opacity-0 flex flex-col items-center justify-center p-10">
+            <div class="flex flex-col items-center gap-10 text-center">
+                <a href="#vision"
+                    class="mobile-nav-link text-3xl font-black uppercase tracking-tighter opacity-0 translate-y-4 transition-all duration-500">Vision</a>
+                <a href="#technology"
+                    class="mobile-nav-link text-3xl font-black uppercase tracking-tighter opacity-0 translate-y-4 transition-all duration-500 delay-75">Technology</a>
+                <a href="#ecosystem"
+                    class="mobile-nav-link text-3xl font-black uppercase tracking-tighter opacity-0 translate-y-4 transition-all duration-500 delay-150">Ecosystem</a>
+                <a href="#team"
+                    class="mobile-nav-link text-3xl font-black uppercase tracking-tighter opacity-0 translate-y-4 transition-all duration-500 delay-225">Team</a>
+                <div
+                    class="pt-10 flex flex-col gap-4 w-full opacity-0 translate-y-4 transition-all duration-500 delay-300">
+                    <a href="login.html"
+                        class="w-full py-5 rounded-2xl glass font-black uppercase tracking-widest text-xs">Sign In</a>
+                    <button
+                        class="w-full py-5 rounded-2xl bg-[var(--text)] text-[var(--bg)] font-black uppercase tracking-widest text-xs">Get
+                        Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="vision" class="relative pt-64 pb-32 px-6 flex flex-col items-center text-center">
+        <div class="ai-core-container">
+            <div class="ai-aura"></div>
+            <div
+                class="absolute inset-0 border-2 border-dashed border-[var(--primary)] opacity-20 rounded-full animate-spin-slow">
+            </div>
+            <div
+                class="w-32 h-32 rounded-full bg-white/5 backdrop-blur-3xl flex items-center justify-center shadow-[inset_0_0_40px_rgba(124,246,255,0.1)]">
+                <svg class="w-16 h-16 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M12 8v4M12 16h.01" />
+                </svg>
+            </div>
+        </div>
+
+        <div
+            class="inline-flex items-center gap-3 px-6 py-2 rounded-full glass text-[10px] uppercase font-black tracking-[0.3em] mb-8 animate-pulse text-[var(--primary)]">
+            <span class="w-2 h-2 rounded-full bg-[var(--primary)] shadow-[0_0_15px_var(--primary)]"></span>
+            Behavioral EDR Intelligence
+        </div>
+
+        <h1 class="text-6xl md:text-9xl font-black mb-10 leading-[0.9] tracking-tighter">
+            Stop Threats<br />
+            <span class="gradient-text">Before</span> They Start
+        </h1>
+
+        <p class="text-[var(--text-soft)] max-w-3xl text-xl font-medium leading-relaxed mb-16 px-4">
+            ObserOne is a next-generation **Endpoint Detection and Response (EDR)** ecosystem. By fusing Hybrid AI
+            (Local & Cloud) with real-time behavioral analysis, we secure your digital perimeter with absolute
+            precision.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-8">
+            <a href="#download"
+                class="px-12 py-6 rounded-3xl bg-[var(--text)] text-[var(--bg)] font-black uppercase tracking-widest text-sm hover:scale-105 transition-all shadow-2xl">Deploy
+                Agent</a>
+            <button
+                class="px-12 py-6 rounded-3xl glass font-black uppercase tracking-widest text-sm hover:bg-[var(--primary)] hover:text-black transition-all">Documentation</button>
+        </div>
+    </header>
+
+    <!-- TECHNOLOGY: LOCAL & CLOUD AI -->
+    <section id="technology" class="py-40 px-6 relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent">
+        </div>
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+                <div class="space-y-10">
+                    <div>
+                        <h2 class="text-[var(--primary)] text-xs font-black uppercase tracking-[0.6em] mb-6">INTELLIGENT
+                            DETECTION</h2>
+                        <h3 class="text-4xl md:text-6xl font-black tracking-tight leading-tight">Hybrid AI Architecture
+                        </h3>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div class="glass p-8 rounded-[2rem] border-l-4 border-[var(--primary)]">
+                            <h4 class="text-xl font-black mb-3">Local AI: Real-time Guardian</h4>
+                            <p class="text-[var(--text-soft)] font-medium">Runs directly on the endpoint to learn unique
+                                user behaviors and block anomalies instantly, even without an internet connection.</p>
+                        </div>
+                        <div class="glass p-8 rounded-[2rem] border-l-4 border-[var(--accent)]">
+                            <h4 class="text-xl font-black mb-3">Cloud AI: Global Context</h4>
+                            <p class="text-[var(--text-soft)] font-medium">Correlates events across all endpoints to
+                                identify wide-scale attacks and delivers global security updates in milliseconds.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="terminal-window">
+                    <div class="p-4 border-b border-white/10 flex items-center">
+                        <div class="flex gap-2">
+                            <div class="dot dot-red"></div>
+                            <div class="dot dot-yellow"></div>
+                            <div class="dot dot-green"></div>
+                        </div>
+                        <span
+                            class="text-[10px] opacity-30 ml-8 uppercase tracking-widest font-mono">obserone://threat-analyzer</span>
+                    </div>
+                    <div class="p-10 text-sm leading-relaxed" id="codeTerminal"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ECOSYSTEM FEATURES -->
+    <section id="ecosystem" class="py-40 px-6 relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent">
+        </div>
+        <div class="max-w-7xl mx-auto">
+            <div
+                class="flex flex-col md:flex-row justify-between items-center md:items-end mb-24 gap-10 text-center md:text-left">
+                <div class="max-w-2xl">
+                    <h2 class="text-[var(--primary)] text-xs font-black uppercase tracking-[0.6em] mb-6">CORE FEATURES
+                    </h2>
+                    <h3 class="text-5xl md:text-7xl font-black tracking-tight">The Three-Layer Defense</h3>
+                </div>
+                <p class="text-[var(--text-soft)] font-medium max-w-sm text-lg">Comprehensive protection for investors,
+                    operators, and end-users alike.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <!-- AGENT -->
+                <div class="md:col-span-8 glass p-12 rounded-[3rem] relative overflow-hidden group">
+                    <div class="relative z-10 space-y-6">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-[var(--primary)]/10 flex items-center justify-center text-[var(--primary)]">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <h4 class="text-4xl font-black">Endpoint Agent</h4>
+                        <p class="text-[var(--text-soft)] text-lg max-w-md">Lightweight, silent, and powerful. Monitors
+                            processes, files, and network traffic with zero performance overhead.</p>
+                        <div class="flex gap-4">
+                            <span
+                                class="px-4 py-2 rounded-full glass text-[10px] font-bold uppercase tracking-widest text-[var(--primary)]">Real-time
+                                Blocking</span>
+                            <span
+                                class="px-4 py-2 rounded-full glass text-[10px] font-bold uppercase tracking-widest text-[var(--primary)]">Offline
+                                Defense</span>
+                        </div>
+                    </div>
+                    <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-[var(--primary)] opacity-5 blur-[100px]">
+                    </div>
+                </div>
+
+                <!-- DASHBOARD -->
+                <div
+                    class="md:col-span-4 glass p-12 rounded-[3rem] flex flex-col justify-between hover:border-[var(--primary)] transition-colors">
+                    <h4 class="text-3xl font-black">Web Dashboard</h4>
+                    <p class="text-[var(--text-soft)] font-medium">Centralized command center for SecOps. Kill
+                        processes, isolate hosts, and investigate logs with sub-second latency.</p>
+                </div>
+
+                <!-- ANALYTICS -->
+                <div
+                    class="md:col-span-12 glass p-12 rounded-[3rem] text-center bg-gradient-to-br from-transparent to-[var(--primary)]/5">
+                    <h4 class="text-3xl font-black mb-6 italic">Precision Analytics</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-10">
+                        <div>
+                            <p class="text-5xl font-black text-[var(--primary)] mb-2">0.1s</p>
+                            <p class="text-[10px] font-black uppercase tracking-widest opacity-50">Reaction Time</p>
+                        </div>
+                        <div>
+                            <p class="text-5xl font-black mb-2">99.9%</p>
+                            <p class="text-[10px] font-black uppercase tracking-widest opacity-50">Decision Accuracy</p>
+                        </div>
+                        <div>
+                            <p class="text-5xl font-black mb-2">100%</p>
+                            <p class="text-[10px] font-black uppercase tracking-widest opacity-50">Offline Security</p>
+                        </div>
+                        <div>
+                            <p class="text-5xl font-black mb-2">5MB</p>
+                            <p class="text-[10px] font-black uppercase tracking-widest opacity-50">Agent Footprint</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="py-40 px-6 relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent">
+        </div>
+        <div class="max-w-7xl mx-auto">
+            <div
+                class="flex flex-col md:flex-row justify-between items-center md:items-end mb-24 gap-10 text-center md:text-left">
+                <div>
+                    <h2 class="text-[var(--primary)] text-xs font-black uppercase tracking-[0.6em] mb-6">THE ARCHITECTS
+                    </h2>
+                    <h3 class="text-6xl md:text-8xl font-black tracking-tight">The Core<br />Visionaries</h3>
+                </div>
+                <p class="text-[var(--text-soft)] font-medium max-w-sm text-lg italic">Built by specialists in
+                    cybersecurity and digital architecture.</p>
+            </div>
+
+            <div class="bento-grid">
+                <!-- ANH KHOA -->
+                <div class="bento-item glass col-span-2 md:row-span-2">
+                    <img src="https://i.postimg.cc/zvfGgsqZ/IMG-20260205-101213.jpg" class="w-full h-full object-cover"
+                        style="object-position: 50% 20%;" />
+                    <div class="card-overlay">
+                        <span
+                            class="bg-[var(--primary)] text-black text-[10px] font-black px-4 py-1.5 rounded-full uppercase w-fit mb-6">Project
+                            Lead</span>
+                        <h4 class="text-4xl font-black">Anh Khoa</h4>
+                        <p class="text-[var(--primary)] text-sm font-bold uppercase tracking-widest mt-2">CEO & System
+                            Architect</p>
+                    </div>
+                </div>
+                <!-- THIEN -->
+                <div class="bento-item glass col-span-2">
+                    <img src="https://i.postimg.cc/T32j7wQp/Gemini-Generated-Image-muz85mmuz85mmuz8.png"
+                        class="w-full h-full object-cover" style="object-position: 50% 5%;" />
+                    <div class="card-overlay">
+                        <h4 class="text-2xl font-black">Van Thien</h4>
+                        <p class="text-[var(--text-soft)] text-xs font-bold uppercase tracking-widest">Lead Product
+                            Designer</p>
+                    </div>
+                </div>
+                <!-- DUY KHOA -->
+                <div class="bento-item glass">
+                    <img src="https://i.postimg.cc/t41J4Ggb/IMG-20260205-104735.jpg" class="w-full h-full object-cover"
+                        style="object-position: 50% 15%;" />
+                    <div class="card-overlay">
+                        <h4 class="text-xl font-black">Duy Khoa</h4>
+                        <p class="text-[10px] font-bold uppercase opacity-60">Core Engine</p>
+                    </div>
+                </div>
+                <!-- HUU THE -->
+                <div class="bento-item glass">
+                    <img src="https://i.postimg.cc/TYJRfs3k/IMG-20260205-145038.jpg" class="w-full h-full object-cover"
+                        style="object-position: 50% 15%;" />
+                    <div class="card-overlay">
+                        <h4 class="text-xl font-black">Huu The</h4>
+                        <p class="text-[10px] font-bold uppercase opacity-60">Security R&D</p>
+                    </div>
+                </div>
+                <!-- DUY HUNG -->
+                <div class="bento-item glass col-span-2">
+                    <img src="https://i.postimg.cc/L8sMR67T/IMG-20260205-145141.jpg" class="w-full h-full object-cover"
+                        style="object-position: 50% 15%;" />
+                    <div class="card-overlay">
+                        <h4 class="text-2xl font-black tracking-tight">Duy Hung</h4>
+                        <p class="text-[var(--text-soft)] text-xs font-bold uppercase tracking-widest">Cloud
+                            Infrastructure</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-40 px-6 bg-[var(--bg)] relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent">
+        </div>
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-20 mb-32">
+                <div class="col-span-2">
+                    <div class="text-4xl font-black mb-10 flex items-center gap-4">
+                        <span
+                            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[var(--primary)] to-[var(--accent)]"></span>
+                        Obser<span class="gradient-text">One</span>
+                    </div>
+                    <p class="text-[var(--text-soft)] max-w-sm text-lg leading-relaxed font-medium">Protecting endpoints
+                        through behavioral intelligence and hybrid AI. Redefining modern security for a digital-first
+                        world.</p>
+                </div>
+                <div>
+                    <h5 class="text-xs font-black uppercase tracking-[0.4em] mb-10 text-[var(--primary)]">Product</h5>
+                    <ul class="space-y-6 text-sm font-semibold">
+                        <li><a href="#" class="hover:text-[var(--primary)] transition-colors">Agent Download</a></li>
+                        <li><a href="#" class="hover:text-[var(--primary)] transition-colors">Web Console</a></li>
+                        <li><a href="#" class="hover:text-[var(--primary)] transition-colors">Threat Database</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-xs font-black uppercase tracking-[0.4em] mb-10 text-[var(--primary)]">Company</h5>
+                    <ul class="space-y-6 text-sm font-semibold">
+                        <li><a href="#" class="hover:text-[var(--primary)] transition-colors">Vision</a></li>
+                        <li><a href="#" class="hover:text-[var(--primary)] transition-colors">Privacy</a></li>
+                        <li><a href="#" class="hover:text-[var(--primary)] transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-16 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-10">
+                <p class="text-[var(--text-soft)] text-[10px] font-black uppercase tracking-[0.5em]">&copy; 2026
+                    ObserOne Security Ecosystem. All Rights Reserved.</p>
+                <div class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-green-500">Service Status:
+                        Optimal</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
